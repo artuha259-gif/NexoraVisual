@@ -1,6 +1,7 @@
 package dev.nexora;
 
 import dev.nexora.config.Config;
+import dev.nexora.gui.ClickGuiScreen;
 import dev.nexora.gui.GuiServer;
 import dev.nexora.hud.Hud;
 import dev.nexora.utilities.AutoSprint;
@@ -23,7 +24,9 @@ public class NexoraClient implements ClientModInitializer {
         KeyBinding open = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.nexora.gui", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT_SHIFT, "category.nexora"));
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
-            while (open.wasPressed()) gui.open();
+            while (open.wasPressed()) {
+                if (mc.currentScreen == null) mc.setScreen(new ClickGuiScreen(open, gui::open));
+            }
             AutoSprint.tick(mc);
             TargetEsp.tick(mc);
         });

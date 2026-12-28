@@ -3,6 +3,7 @@ package dev.nexora.gui;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 import dev.nexora.config.Config;
+import net.minecraft.client.MinecraftClient;
 import net.minecraft.util.Util;
 import java.io.IOException;
 import java.io.InputStream;
@@ -20,7 +21,10 @@ public final class GuiServer {
     public void open() {
         try {
             if (server == null) start();
-            Util.getOperatingSystem().open(URI.create("http://127.0.0.1:" + server.getAddress().getPort() + "/" + token + "/"));
+            String url = "http://127.0.0.1:" + server.getAddress().getPort() + "/" + token + "/";
+            // If the browser does not start, the address can be pasted by hand.
+            MinecraftClient.getInstance().keyboard.setClipboard(url);
+            Util.getOperatingSystem().open(URI.create(url));
         } catch (IOException e) {
             System.err.println("[NEXORA] cannot open GUI: " + e);
         }
