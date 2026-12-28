@@ -15,6 +15,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - run: chmod +x gradlew
       - run: ./gradlew build --stacktrace
+      - name: Check jar content
+        run: |
+          unzip -l build/libs/nexora-visuals-1.0.0.jar
+          for f in dev/nexora/NexoraClient.class dev/nexora/gui/ClickGuiScreen.class fabric.mod.json assets/nexora/web/index.html; do
+            unzip -l build/libs/nexora-visuals-1.0.0.jar | grep -q "$f" || { echo "Missing in jar: $f"; exit 1; }
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: nexora-visuals
